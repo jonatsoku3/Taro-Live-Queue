@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taro Live Queue · แผงควบคุม</title>
+  <link rel="icon" href="/assets/taro-master.png" type="image/png">
+  <link rel="stylesheet" href="/control.css">
+  <script type="module" src="/control.js"></script>
+</head>
+<body>
+  <div class="studio">
+    <header class="masthead">
+      <div class="brand"><h1 lang="en">Taro Live Queue <small>STUDIO / 2.0</small></h1><p>ศูนย์ควบคุมไลฟ์ดูดวง · Mystic Edition</p></div>
+      <div id="connection" class="connection" role="status"><i></i><span>กำลังเชื่อมต่อ</span></div>
+    </header>
+    <nav class="topnav"><a href="#queue-title">จัดการคิว</a><a href="#live-title">TikTok LIVE</a><a href="#review-title">ตรวจสอบคำถาม</a><a href="#rules-title">กฎของขวัญ</a><a href="#settings-title">เอฟเฟกต์</a><a href="#history-title">ประวัติ</a></nav><main class="studio-grid">
+      <div class="operations">
+<div class="summary"><div><span>กำลังดูดวง</span><b id="stat-current">—</b></div><div><span>รอคิว</span><b id="stat-wait">0</b></div><div><span>ดูเสร็จ</span><b id="stat-done">0</b></div><div><span>รอตรวจคำถาม</span><b id="stat-review">0</b></div></div>
+        <section class="module queue" aria-labelledby="queue-title">
+          <div class="module-heading"><h2 id="queue-title">จัดการคิว</h2><button id="demo" type="button" disabled>จำลองผู้ชม 4 คน</button></div>
+          <form id="add-form">
+            <label for="name">ชื่อผู้ชม</label>
+            <div class="form-row"><input id="name" type="text" placeholder="เช่น คุณพิมพ์ดาว" required maxlength="256" autocomplete="off"><button type="submit" class="primary" id="add" disabled>เพิ่มคิว</button></div>
+          </form>
+          <div class="current-card">
+            <div><p class="small-title">กำลังอ่าน</p><p class="current-value"><span id="current-id" hidden></span> <strong id="current-name" dir="auto">ยังไม่มีคิว</strong></p><p id="current-question" class="question-text"></p><button id="edit-current" class="secondary compact" type="button">แก้ไขคำถาม</button></div>
+            <button id="next" class="primary" type="button" disabled>จบคิวนี้ <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="list-heading"><h3>คิวที่รอ</h3><span id="waiting-count">0 คิว</span></div>
+          <ol id="waiting-list" class="waiting-list"></ol>
+          <p id="empty" class="muted">ยังไม่มีผู้รอคิว</p>
+          <div class="queue-actions"><button id="undo" type="button" class="secondary">ย้อนคิว</button> <button id="clear" class="secondary clear" type="button" disabled>ล้างคิวทั้งหมด</button></div>
+        </section>
+
+        <section class="module" aria-labelledby="review-title"><div class="module-heading"><h2 id="review-title">คำถามรอตรวจสอบ</h2><span class="tag">Hybrid rules</span></div><p class="muted">ข้อความที่ยังแยกเจตนาไม่ได้ ให้ผู้ดูแลยืนยันก่อนเข้าคิว</p><div id="review-list" class="feed"></div></section>
+        <section class="module" aria-labelledby="history-title"><div class="module-heading"><h2 id="history-title">ประวัติคิวที่จบแล้ว</h2><button id="export" class="secondary" type="button">CSV</button></div><div id="history-list" class="feed"></div></section>
+        <section class="module" aria-labelledby="settings-title">
+          <div class="module-heading"><h2 id="settings-title">ตั้งค่าโอเวอร์เลย์</h2></div>
+          <form id="settings-form">
+            <div class="settings-grid">
+              <label for="scale">ขนาด <output id="scale-value" for="scale">90%</output><input id="scale" type="range" min="45" max="100" value="90"></label>
+              <label for="speed">ความเร็ว <output id="speed-value" for="speed">100%</output><input id="speed" type="range" min="50" max="150" value="100"></label>
+              <label for="anchor">ตำแหน่ง
+                <select id="anchor"><option value="left">ซ้าย</option><option value="center">กลาง</option><option value="right" selected>ขวา</option></select>
+              </label>
+              <label class="check" for="reducedMotion"><input id="reducedMotion" type="checkbox">ลดการเคลื่อนไหว</label>
+            </div>
+            <button type="submit" class="primary" id="apply" disabled>บันทึกการตั้งค่า</button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="module monitor" aria-labelledby="monitor-title">
+        <div class="module-heading"><h2 id="monitor-title">ภาพตัวอย่าง</h2><a href="/overlay" target="_blank" rel="noopener">เปิดแยก ↗</a></div>
+        <iframe src="/overlay" title="ภาพตัวอย่าง Taro Live Queue"></iframe>
+        <label for="source-url">URL สำหรับ OBS Browser Source</label>
+        <div class="form-row"><input id="source-url" type="url" readonly><button type="button" id="copy">คัดลอก</button></div>
+      </aside>
+      <aside class="side-stack">
+        <section class="module"><div class="module-heading"><h2 id="live-title">TikTok LIVE Center</h2><span id="live-status" class="tag">OFFLINE</span></div><form id="connect-form"><label for="tiktok-name">ชื่อบัญชี TikTok</label><div class="form-row"><input id="tiktok-name" placeholder="@username" required><button id="connect-live" class="primary">เชื่อมต่อ</button></div></form><button id="disconnect-live" class="secondary compact" type="button">ตัดการเชื่อมต่อ</button><p id="live-detail" class="muted">ยังไม่ได้เชื่อม TikTok</p><p class="muted">ตัวเชื่อมต่อไม่เป็นทางการ ต้องติดตั้งแยกก่อนใช้</p></section>
+        <section class="module"><div class="module-heading"><h2 id="rules-title">กฎรับคิวอัตโนมัติ</h2></div><label class="check"><input type="checkbox" id="auto" checked> รับคิวจากของขวัญ</label><form id="rule-form"><label>Gift ID หรือชื่อที่ตรงกับเหตุการณ์</label><div class="form-row"><input id="rule-gift" required placeholder="เช่น โดนัท"><input type="number" min="1" max="20" value="1" id="rule-credit" aria-label="จำนวนคิว"><button class="primary">เพิ่ม</button></div></form><div id="rules-list" class="feed"></div></section>
+        <section class="module"><div class="module-heading"><h2>ห้องทดลองไลฟ์</h2><span class="tag demo-tag">DEMO</span></div><form id="event-form"><label>ผู้ชมจำลอง (ใช้ชื่อเดิมเพื่อจับคู่)</label><input id="event-name" value="mayy_1995" required><label>ของขวัญ</label><div class="form-row"><input id="event-gift" value="โดนัท" required><input id="event-count" type="number" min="1" max="20" value="1" aria-label="จำนวนของขวัญ"><button type="button" id="gift-send" class="primary">ส่ง</button></div><label>แชท</label><div class="form-row"><input id="event-text" placeholder="แฟนเก่าจะกลับมาไหมคะ"><button type="submit" class="primary">ส่ง</button></div></form></section>
+        <section class="module"><div class="module-heading"><h2>แชทและของขวัญล่าสุด</h2><span class="tag">LIVE FEED</span></div><div id="event-list" class="feed"></div></section>
+      </aside>
+    </main>
+  </div>
+  <div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

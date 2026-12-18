@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taro Live Queue</title>
+  <link rel="icon" href="/assets/taro-master.png" type="image/png">
+  <link rel="stylesheet" href="/overlay.css">
+  <script type="module" src="/overlay.js"></script>
+</head>
+<body>
+  <main id="fixture" aria-label="Taro Live Queue">
+    <div id="overlay" data-anchor="right" data-renderer="static">
+      <img id="master" src="/assets/taro-master.png" width="1131" height="1391" alt="" aria-hidden="true">
+      <canvas id="motion-art" width="1131" height="1391" aria-hidden="true"></canvas>
+      <div class="lettering">
+        <h1 lang="en">Taro Live Queue</h1>
+        <section class="current-row queue-row" aria-label="กำลังอ่าน">
+          <span id="current-number" class="number" hidden></span>
+          <p id="current-name" class="name" dir="auto" aria-live="polite">ยังไม่มีคิว</p>
+          <span id="current-label" class="current-label" hidden>กำลังอ่าน</span>
+        </section>
+        <ol id="waiting-list" aria-label="คิวถัดไป"></ol>
+        <footer><p id="waiting-count">คิวที่รอ 0 คิว</p><p id="waiting-more" hidden></p></footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
