@@ -1,4 +1,4 @@
-# ![Taro Live Queue — A live reading queue for OBS](docs/neon/cover.svg)
+# ![Taro Live Queue — A live reading queue for OBS](docs/neon/cover.svg?v=cinema1)
 
 A live reading queue for streamers. The host manages viewers in a Thai control panel while OBS displays the current queue over the broadcast.
 
