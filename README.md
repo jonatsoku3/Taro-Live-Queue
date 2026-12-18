@@ -1,24 +1,39 @@
-# Taro Live Queue
+# ![Taro Live Queue — A live reading queue for OBS](docs/neon/cover.svg)
 
-Live stream queue manager with a control panel and on-screen overlays.
+A live reading queue for streamers. The host manages viewers in a Thai control panel while OBS displays the current queue over the broadcast.
 
-## Code guide
+[Host controls](web/control.html) · [Queue engine](engine.mjs) · [Overlay](web/overlay.html) · [Portfolio](https://jonatsoku3.github.io/#project-taro)
 
-engine.mjs · server.mjs · web/control.html
+<details>
+<summary><strong>แนะนำโปรเจกต์ภาษาไทย</strong></summary>
+
+ระบบจัดคิวดูไพ่ระหว่างไลฟ์ ผู้จัดรายการเพิ่มและเลื่อนคิวจากหน้าควบคุมภาษาไทย ส่วนผู้ชมเห็นชื่อและลำดับคิวผ่านภาพซ้อนใน OBS
+
+</details>
+
+## From the control panel to OBS
+
+![Add a viewer → Advance queue → Show the name](docs/neon/flow.svg)
+
+- **[Host controls](web/control.html)** · See how the host manages the waiting list.
+- **[Queue engine](engine.mjs)** · Follow how the optional live connector normalizes events and classifies messages.
+- **[Overlay](web/overlay.html)** · Inspect the browser view shown to the audience.
 
 ## Local setup
 
 Use Node.js 22 or later. Run npm test to exercise the server tests and npm start for the local app. Saved queue state is excluded.
 
+Start with the [version 2 guide](START-HERE-TH.txt) for the experimental TikTok connector and [server tests](tests/server.test.mjs). Try a fictional viewer name before going live.
+
 ---
 
 > รุ่น 2.0: เริ่มจาก START-HERE-TH.txt สำหรับระบบคิวและ TikTok connector รุ่นทดลอง เอกสารด้านล่างอธิบาย Master รุ่นเดิม
 
-# Taro Live Queue · Master Design
+## Taro Live Queue · Master Design
 
 โอเวอร์เลย์คิวทาโรต์สำหรับ OBS พร้อมแผงควบคุมภาษาไทย ใช้ภาพ **กรอบ UI ไพ่ทาโรต์จักรวาลสีม่วงทอง.png** ขนาด 1131 × 1391 พิกเซลเป็นต้นฉบับ กรอบทอง เมฆ ลวดลายทั้งห้าช่อง ไพ่ พระจันทร์ ลูกแก้ว คริสตัล ดอกไม้ และรายละเอียดขอบโปร่งใสอยู่ในภาพเดิม ชื่อและเลขคิวจะแสดงทับเป็นข้อความที่อัปเดตได้
 
-## เปิดใช้งานบน Windows
+### เปิดใช้งานบน Windows
 
 1. ติดตั้ง [Node.js](https://nodejs.org/) รุ่น 22 ขึ้นไปหากยังไม่มี แล้วแตก ZIP ออกทั้งโฟลเดอร์
 2. ดับเบิลคลิก `Start-Taro.cmd` แล้วเปิด [แผงควบคุม](http://127.0.0.1:18764/) ในเบราว์เซอร์ เปิดหน้าต่าง Taro ค้างไว้ระหว่างใช้ OBS
@@ -26,7 +41,7 @@ Use Node.js 22 or later. Run npm test to exercise the server tests and npm start
 
 เปิดจาก Terminal ในโฟลเดอร์ที่แตกไฟล์ได้ด้วย `node server.mjs` โปรแกรมใช้ไฟล์และฟอนต์ในแพ็กทั้งหมด จึงไม่ต้องลงแพ็กเกจเพิ่มหรือใช้อินเทอร์เน็ตระหว่างทำงาน
 
-## เพิ่มลง OBS
+### เพิ่มลง OBS
 
 1. ใน **Sources** กด **+ → Browser** แล้วตั้งชื่อ **Taro Live Queue**
 2. ให้ **Local file** เป็นปิด แล้วใส่ URL `http://127.0.0.1:18764/overlay` หรือคัดลอก URL จากแผงควบคุม
@@ -36,7 +51,7 @@ Use Node.js 22 or later. Run npm test to exercise the server tests and npm start
 
 แอนิเมชันใช้ WebGL ใน Browser Source หาก WebGL ใช้งานไม่ได้ ระบบจะแสดงภาพนิ่งต้นฉบับและอัปเดตคิวต่อได้ ตรวจว่า **Browser Source Hardware Acceleration** เปิดอยู่ใน OBS หากภาพนิ่งทั้งที่ไม่ได้เปิดโหมดลดการเคลื่อนไหว การตั้งค่าลดการเคลื่อนไหวของระบบก็มีผลกับโอเวอร์เลย์เช่นกัน ดูตัวเลือกของ Source ได้ใน [คู่มือ OBS Browser Source](https://obsproject.com/kb/browser-source)
 
-## ควบคุมคิว
+### ควบคุมคิว
 
 - คนแรกเป็นคิวที่กำลังอ่าน คนถัดไปรอเรียงตามลำดับเข้า โอเวอร์เลย์แสดงคิวปัจจุบันและผู้รอสูงสุด 4 คนพร้อมจำนวนที่เหลือ
 - **จบคิวนี้** เรียกคนถัดไป **นำออก** ใช้กับคิวที่รอ รายชื่อเต็มจะอยู่ในแผงควบคุมเมื่อชื่อยาวเกินช่องในโอเวอร์เลย์
@@ -51,7 +66,7 @@ $env:TARO_PORT = '18765'
 node server.mjs
 ```
 
-## ต้นฉบับและเลเยอร์เคลื่อนไหว
+### ต้นฉบับและเลเยอร์เคลื่อนไหว
 
 | ไฟล์ | หน้าที่ |
 | --- | --- |
@@ -65,7 +80,7 @@ node server.mjs
 
 ฟอนต์ในแพ็กคือ [Noto Sans Thai](https://github.com/google/fonts/tree/main/ofl/notosansthai) และ [Cinzel](https://github.com/google/fonts/tree/main/ofl/cinzel) มีไฟล์ใบอนุญาต OFL ของทั้งสองฟอนต์ใน `web/assets`
 
-## การตรวจสอบ
+### การตรวจสอบ
 
 - ตรวจ SHA-256 ของ PNG ในแพ็กเทียบกับไฟล์แนบ และเทียบภาพเรนเดอร์ที่ปิดข้อความและแอนิเมชันกับ Master ที่ขนาด 1131 × 1391 พิกเซล ตรวจซ้ำได้ที่ `/overlay?art=1` ในเบราว์เซอร์ที่ตั้งขนาดหน้าต่างเท่าต้นฉบับ
 - ตรวจใน Chrome ที่ 1920 × 1080 และ 1080 × 1920 รวมถึงชื่อไทยยาว เพิ่มคิว เลื่อนคิว นำคิวออก ล้างคิว ปรับขนาด ตำแหน่ง ความเร็ว ลดการเคลื่อนไหว และการเชื่อมต่อใหม่หลังเปิดโปรแกรมซ้ำ
@@ -73,3 +88,7 @@ node server.mjs
 - รันชุดตรวจฝั่งโปรแกรมได้ด้วย `node --test tests/server.test.mjs`
 
 เฟสนี้รองรับการจัดคิวบนเครื่องและเหตุการณ์จำลอง การรับของขวัญและคอมเมนต์จาก TikTok ยังไม่ได้เชื่อมต่อ และยังไม่ได้วัดอัตราเฟรมระหว่างออกอากาศ.
+
+---
+
+[← jonatsoku3](https://github.com/jonatsoku3) &nbsp; · &nbsp; **09 / 13** &nbsp; · &nbsp; [All projects →](https://jonatsoku3.github.io/#work)
